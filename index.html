@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Даша, я тебя люблю 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-1:#fff0f5;
+    --pink-2:#ffe0ec;
+    --pink-3:#ffc4d9;
+    --rose:#ff5c9d;
+    --rose-deep:#e62e78;
+    --text:#7a3b55;
+    --text-soft:#a05d78;
+    --card:rgba(255,255,255,.72);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Montserrat',system-ui,sans-serif;
+    color:var(--text);
+    background:linear-gradient(160deg,#ffffff 0%,#eceef2 45%,#f5f6f8 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- white smoke ---------- */
+  #smoke{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;background:rgba(180,180,190,.45);animation:smokeDrift 22s ease-in-out infinite alternate}
+  .blob.b1{width:520px;height:520px;top:-10%;left:-8%}
+  .blob.b2{width:640px;height:640px;bottom:-18%;right:-10%;animation-delay:-7s;animation-duration:26s}
+  .blob.b3{width:420px;height:420px;top:35%;left:55%;animation-delay:-14s;animation-duration:30s}
+  @keyframes smokeDrift{
+    0%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(40px,-30px) scale(1.1)}
+    100%{transform:translate(-30px,40px) scale(.95)}
+  }
+
+  /* ---------- floating hearts ---------- */
+  #hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .heart{
+    position:absolute;bottom:-80px;
+    animation:floatUp linear forwards;
+    opacity:.85;
+    filter:drop-shadow(0 2px 6px rgba(230,46,120,.25));
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg) scale(1);opacity:0}
+    10%{opacity:.85}
+    100%{transform:translateY(-110vh) rotate(20deg) scale(1.15);opacity:0}
+  }
+
+  /* ---------- floating interactive words & song lines ---------- */
+  #floatingWords{
+    position:fixed;inset:0;z-index:1;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .fword{
+    position:absolute;
+    pointer-events:auto;
+    animation-name:driftMove;
+    animation-timing-function:linear;
+    animation-iteration-count:infinite;
+    animation-duration:10s;
+    will-change:transform,opacity;
+  }
+  @keyframes driftMove{
+    0%{transform:translate(0,0) rotate(0deg);opacity:0}
+    12%{opacity:1}
+    85%{opacity:1}
+    100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}
+  }
+  .fword span{
+    display:inline-block;
+    max-width:280px;
+    font-family:'Caveat',cursive;
+    color:var(--rose-deep);
+    padding:2px 8px;
+    text-align:center;
+    line-height:1.2;
+    white-space:normal;
+    text-shadow:0 1px 8px rgba(255,255,255,.85);
+    cursor:pointer;
+    transition:color .2s ease;
+    user-select:none;
+  }
+  .fword span:hover{
+    color:#d81b60;
+    animation:shake .4s ease-in-out infinite;
+  }
+  .fword span.shake{animation:shake .35s ease-in-out}
+  @keyframes shake{
+    0%,100%{transform:translate(0,0) rotate(0)}
+    20%{transform:translate(-3px,1px) rotate(-2deg)}
+    40%{transform:translate(3px,-2px) rotate(2deg)}
+    60%{transform:translate(-2px,-1px) rotate(-1deg)}
+    80%{transform:translate(2px,2px) rotate(1deg)}
+  }
+
+  /* ---------- intro video overlay ---------- */
+  #intro{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;transition:opacity .7s ease}
+  #intro.hide{opacity:0;pointer-events:none}
+  #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .intro-hint{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);z-index:2;color:#fff;font-family:'Caveat',cursive;font-size:26px;text-shadow:0 2px 12px rgba(0,0,0,.6);white-space:nowrap}
+  #introQuestion{position:absolute;top:13%;left:50%;transform:translateX(-50%);z-index:2;color:#fff;font-family:'Caveat',cursive;font-size:clamp(28px,5vw,46px);text-align:center;padding:0 24px;text-shadow:0 2px 14px rgba(0,0,0,.65);opacity:0;transition:opacity .3s ease}
+  #introQuestion.show{opacity:1}
+  #heartBtn{
+    position:absolute;z-index:2;
+    font-size:110px;line-height:1;padding:0;
+    background:none;border:none;cursor:pointer;
+    transform:translate(-50%,-50%);
+    filter:drop-shadow(0 0 34px rgba(255,0,80,.65));
+    transition:left .22s ease,top .22s ease;
+  }
+  #heartBtn .hb{display:inline-block;animation:beat 1.2s ease-in-out infinite}
+  #heartBtn.burst .hb{animation:heartBurst .6s ease forwards}
+  @keyframes heartBurst{
+    0%{transform:scale(1)}
+    40%{transform:scale(1.7)}
+    100%{transform:scale(0);opacity:0}
+  }
+  .burst-p{position:fixed;z-index:101;pointer-events:none;will-change:transform,opacity}
+  .trail-heart{position:fixed;z-index:9999;pointer-events:none;will-change:transform,opacity}
+
+  /* ---------- countdown timer ---------- */
+  .timer{margin-top:60px;text-align:center}
+  .timer-title{font-family:'Caveat',cursive;font-size:28px;color:var(--rose-deep);margin-bottom:14px}
+  .timer-box{display:flex;justify-content:center;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .t-unit{display:flex;flex-direction:column;align-items:center;min-width:66px}
+  .t-num{font-family:'Caveat',cursive;font-size:54px;line-height:1;color:var(--rose-deep);font-weight:700}
+  .t-lab{font-size:12px;color:var(--text-soft);margin-top:4px}
+  .t-sep{font-family:'Caveat',cursive;font-size:44px;color:var(--rose);line-height:1;padding-top:2px}
+  .timer-date{font-family:'Caveat',cursive;font-size:22px;color:var(--text-soft);margin-top:12px}
+
+  /* ---------- password gate ---------- */
+  #gate{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#fff5f8 0%,#ffe0ec 50%,#ffd1e3 100%)}
+  #gate.hide{display:none}
+  .gate-card{width:100%;max-width:360px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid #ffd9e9;border-radius:22px;padding:34px 30px 28px;text-align:center;box-shadow:0 20px 60px rgba(230,46,120,.22)}
+  .gate-heart{font-size:52px;margin-bottom:6px}
+  .gate-title{font-family:'Great Vibes',cursive;font-size:40px;color:var(--rose-deep);margin-bottom:2px}
+  .gate-sub{font-family:'Caveat',cursive;font-size:20px;color:var(--text-soft);margin-bottom:18px}
+  #gateInput{width:100%;padding:12px 14px;border:1px solid #ffc4d9;border-radius:12px;font-family:'Montserrat',sans-serif;font-size:15px;text-align:center;outline:none;color:var(--text);background:#fff}
+  #gateInput:focus{border-color:var(--rose)}
+  #gateBtn{width:100%;margin-top:12px;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+  #gateBtn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(230,46,120,.4)}
+  #gateError{min-height:20px;margin-top:10px;font-family:'Caveat',cursive;font-size:18px;color:#e62e78}
+
+  main{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:48px 20px 80px;pointer-events:none}
+  .letter{pointer-events:auto}
+
+  /* ---------- HERO ---------- */
+  .hero{text-align:center;padding:30px 0 10px}
+  .hero .big-heart{font-size:56px;display:inline-block;animation:beat 1.4s ease-in-out infinite}
+  @keyframes beat{
+    0%,100%{transform:scale(1)}
+    15%{transform:scale(1.18)}
+    30%{transform:scale(1)}
+    45%{transform:scale(1.12)}
+    60%{transform:scale(1)}
+  }
+  .name{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(64px,14vw,130px);
+    line-height:1.05;
+    background:linear-gradient(120deg,var(--rose-deep),var(--rose),#ff8fb8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 4px 24px rgba(230,46,120,.18);
+    margin:10px 0 4px;
+  }
+  .hero .sub{
+    font-family:'Caveat',cursive;
+    font-size:clamp(26px,5vw,38px);
+    color:var(--rose-deep);
+    letter-spacing:.5px;
+  }
+
+  /* ---------- LETTER (centre piece) ---------- */
+  .letter{
+    max-width:640px;margin:38px auto 0;
+    background:
+      repeating-linear-gradient(transparent,transparent 31px, rgba(230,46,120,.10) 32px),
+      #fffdf5;
+    border-radius:16px;
+    padding:38px 42px 44px;
+    box-shadow:0 22px 60px rgba(230,46,120,.24), inset 0 0 0 1px #ffe3ef;
+    border:1px solid #ffd9e9;
+    position:relative;
+  }
+  .letter .salute{
+    font-family:'Great Vibes',cursive;
+    font-size:44px;color:var(--rose-deep);
+    margin-bottom:2px;
+  }
+  .letter p{
+    font-family:'Caveat',cursive;
+    font-size:24px;line-height:32px;
+    color:#7a3b55;margin:0;
+  }
+  .letter .para{margin-top:8px}
+  .letter .mini-head{
+    font-family:'Caveat',cursive;font-weight:700;
+    font-size:26px;color:var(--rose-deep);
+    margin:14px 0 2px;
+  }
+  .letter ul{list-style:none;margin:0;padding:0}
+  .letter li{
+    font-family:'Caveat',cursive;
+    font-size:22px;line-height:32px;color:#7a3b55;
+    padding-left:20px;position:relative;
+  }
+  .letter li::before{content:"💗";position:absolute;left:0;top:0;font-size:14px}
+  .letter .sign{margin-top:18px}
+  .letter .seal{
+    position:absolute;right:-18px;bottom:-18px;
+    width:72px;height:72px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ff8fb8,#e62e78);
+    display:flex;align-items:center;justify-content:center;
+    font-size:34px;color:#fff;
+    box-shadow:0 10px 30px rgba(230,46,120,.45);
+    transform:rotate(10deg);
+  }
+
+  .footer{
+    text-align:center;margin-top:70px;
+    font-family:'Caveat',cursive;
+    font-size:clamp(30px,6vw,44px);
+    color:var(--rose-deep);
+  }
+  .footer .heart{position:static;animation:beat 1.4s ease-in-out infinite;display:inline-block;font-size:.9em;filter:none}
+
+  /* ---------- volume control ---------- */
+  .volume{
+    position:fixed;right:22px;bottom:22px;z-index:10;
+    display:flex;align-items:center;gap:10px;
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:999px;
+    padding:12px 16px;
+    box-shadow:0 12px 34px rgba(230,46,120,.3);
+  }
+  .volume .ico{font-size:18px;line-height:1}
+  .volume input[type=range]{
+    -webkit-appearance:none;appearance:none;
+    width:120px;height:6px;border-radius:6px;
+    background:linear-gradient(90deg,var(--rose),var(--rose-deep));
+    outline:none;cursor:pointer;
+  }
+  .volume input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:20px;height:20px;border-radius:50%;
+    background:#fff;border:3px solid var(--rose-deep);
+    box-shadow:0 2px 8px rgba(230,46,120,.4);cursor:pointer;
+  }
+  .volume input[type=range]::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;
+    background:#fff;border:3px solid var(--rose-deep);cursor:pointer;
+  }
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-heart">💌</div>
+    <div class="gate-title">Это для тебя</div>
+    <div class="gate-sub">введи пароль, чтобы открыть</div>
+    <input type="password" id="gateInput" placeholder="••••••" autocomplete="off">
+    <button id="gateBtn">Открыть 💗</button>
+    <div id="gateError"></div>
+  </div>
+</div>
+<div id="intro">
+  <video id="introVideo" src="intro.mp4" muted loop playsinline></video>
+  <div class="intro-hint" id="introHint">нажми на сердечко</div>
+  <div id="introQuestion"></div>
+  <button id="heartBtn" aria-label="Открыть сайт"><span class="hb">❤️</span></button>
+</div>
+<audio id="bgMusic" src="song.mp3" loop autoplay preload="auto"></audio>
+<div id="smoke">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+<div id="hearts"></div>
+<div id="floatingWords"></div>
+
+<main>
+  <!-- LETTER -->
+  <section class="letter">
+    <div class="salute">Даша, моя любимая девочка…</div>
+    <p class="para">Я думал, как сказать тебе, как сильно я тебя люблю.</p>
+    <p class="para">Ты - самое светлое, что есть в моей жизни. Рядом с тобой я становлюсь спокойнее, добрее и смелее. Твой смех - мой любимый звук. Твои глаза - самое завораживающее чудо на свете. А твоя рука в моей - самое уютное, что я знаю.</p>
+    <p class="para">Я люблю тебя утром, когда ты сонная и нежная. Люблю днём, когда мы просто рядом. Люблю вечером, когда можно обнять тебя и никуда не спешить. Люблю в будни и в праздники, в хорошие дни и в трудные.</p>
+    <p class="para">Ты делаешь меня лучше, и я хочу всю жизнь делать счастливее тебя. Обещаю быть рядом, беречь тебя и любить - сегодня, завтра и всегда.</p>
+
+    <div class="mini-head">За что я тебя люблю:</div>
+    <ul>
+      <li>за то, что ты - это ты</li>
+      <li>за то, что с тобой каждый день - праздник</li>
+      <li>за твоё «доброе утро» и тёплое «спокойной ночи»</li>
+      <li>за то, что рядом с тобой я дома</li>
+      <li>за твой смех - он лечит всё</li>
+      <li>за твои глаза - моё любимое место</li>
+      <li>за то, что с тобой даже молчать - счастье</li>
+      <li>за то, что ты - самая-самая моя девочка</li>
+      <li>за то, что ты делаешь меня лучше</li>
+      <li>за то, что ты - моя причина улыбаться</li>
+    </ul>
+
+    <p class="para sign">Люблю тебя бесконечно,<br>твой ромашка чайка лягушка❤️</p>
+    <div class="seal">💗</div>
+  </section>
+
+  <section class="timer">
+    <div class="timer-title">до нашей встречи осталось</div>
+    <div class="timer-box">
+      <div class="t-unit"><span class="t-num" id="tDays">0</span><span class="t-lab" id="tDaysLab">дней</span></div>
+      <div class="t-sep">:</div>
+      <div class="t-unit"><span class="t-num" id="tHours">0</span><span class="t-lab" id="tHoursLab">часов</span></div>
+      <div class="t-sep">:</div>
+      <div class="t-unit"><span class="t-num" id="tMins">0</span><span class="t-lab" id="tMinsLab">минут</span></div>
+      <div class="t-sep">:</div>
+      <div class="t-unit"><span class="t-num" id="tSecs">0</span><span class="t-lab" id="tSecsLab">секунд</span></div>
+    </div>
+    <div class="timer-date">мы увидимся 24 декабря в 8:42</div>
+  </section>
+
+  <div class="footer">
+    Люблю тебя, Даша <span class="heart">❤️</span>
+  </div>
+</main>
+
+<div class="volume">
+  <span class="ico">🔊</span>
+  <input type="range" id="volume" min="0" max="100" value="60">
+</div>
+
+<script>
+  // ---------- loving words + song lines (float together on background) ----------
+  const loveWords = [
+    "люблю тебя", "ты — моё всё", "родная", "счастье моё", "навсегда",
+    "моя девочка", "сердце моё", "ты лучшая", "любимая", "с тобой хорошо",
+    "ты — чудо", "нежность", "моя радость", "хочу к тебе", "ты — мой дом",
+    "целую", "обнимаю", "моя звёздочка", "ты волшебная", "всегда рядом",
+    "думаю о тебе", "без тебя никак", "ты — мой мир", "ты — моя причина"
+  ];
+  const songLines = [
+    "Ты лучше, чем пицца",
+    "Лучше, чем крутиться на кресле",
+    "Лучше, чем пятница и миллион воскресений",
+    "Лучше, чем деньги",
+    "Лучше, чем ветер весенний",
+    "Ты реже, чем затмение",
+    "Дополняешь меня, восполняя все мои потери",
+    "Ты пахнешь цветами",
+    "Самыми вкусными травами",
+    "Самыми яркими красками",
+    "Ты спросишь: «Ты скучал?» — я отвечу: «Блять, очень»",
+    "Я влюбился по уши, потеряв память",
+    "Слюни вытекают, будто раньше я не видел женщин",
+    "Она заманила в свои сети, мне не отписаться",
+    "Её тело — вау, спокойно, малая",
+    "Не верю глазам, видя её сзади",
+    "Да, я пёс, но я не выношу костлявых",
+    "Не могу держать себя в руках, когда в моей руке её рука — глупо, но это так",
+    "Когда она проходит мимо нас, желаю перематывать назад и пялиться опять"
+  ];
+  const floatWords = loveWords.concat(songLines);
+
+  function shuffle(arr){return arr.slice().sort(()=>Math.random()-.5)}
+  const shuffled = shuffle(floatWords);
+
+  const fwBox = document.getElementById('floatingWords');
+  const COUNT = 200;
+  for(let i=0;i<COUNT;i++){
+    const word = document.createElement('span');
+    word.className = 'fword';
+    const inner = document.createElement('span');
+    let wi = i % shuffled.length;
+    inner.textContent = shuffled[wi];
+    word.appendChild(inner);
+
+    word.style.left = Math.random()*95 + '%';
+    word.style.top = Math.random()*95 + '%';
+    word.style.fontSize = (15 + Math.random()*12) + 'px';
+    word.style.animationDuration = (7 + Math.random()*9) + 's';
+    word.style.animationDelay = (-Math.random()*16) + 's';
+    word.style.setProperty('--dx', (Math.random()*200 - 100).toFixed(0) + 'px');
+    word.style.setProperty('--dy', (Math.random()*200 - 100).toFixed(0) + 'px');
+    word.style.setProperty('--rot', (Math.random()*36 - 18).toFixed(1) + 'deg');
+
+    inner.addEventListener('click', ()=>{
+      wi = (wi + 1) % shuffled.length;
+      inner.textContent = shuffled[wi];
+      inner.classList.remove('shake');
+      void inner.offsetWidth; // reflow, чтобы анимация перезапустилась
+      inner.classList.add('shake');
+    });
+
+    fwBox.appendChild(word);
+  }
+
+  // ---------- floating hearts ----------
+  const heartsBox = document.getElementById('hearts');
+  const emojis = ["❤️","💗","💖","💕","🌸","🩷","💘","🌷"];
+  for(let i=0;i<18;i++){
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (14 + Math.random()*30) + 'px';
+    h.style.animationDuration = (8 + Math.random()*10) + 's';
+    h.style.animationDelay = (Math.random()*12) + 's';
+    heartsBox.appendChild(h);
+  }
+
+  // ---------- background music (autoplay + volume) ----------
+  const audio = document.getElementById('bgMusic');
+  const volume = document.getElementById('volume');
+  audio.volume = volume.value / 100;
+  volume.addEventListener('input', ()=>{
+    audio.volume = volume.value / 100;
+  });
+
+  let started = false;
+  function tryPlay(){
+    if(!started){
+      audio.play().then(()=>{ started = true; }).catch(()=>{});
+    }
+  }
+  tryPlay();
+  // если браузер заблокировал автозапуск — включим при первом клике/касании
+  ['click','touchstart','keydown'].forEach(evt=>{
+    window.addEventListener(evt, tryPlay, {once:true, passive:true});
+  });
+
+  // ---------- cursor heart trail ----------
+  const trailEmojis = ["💗","💖","💕","❤️","🩷"];
+  let lastTrail = 0;
+  window.addEventListener('mousemove', (e)=>{
+    const now = performance.now();
+    if(now - lastTrail < 45) return;
+    lastTrail = now;
+    const p = document.createElement('span');
+    p.className = 'trail-heart';
+    p.textContent = trailEmojis[Math.floor(Math.random()*trailEmojis.length)];
+    p.style.left = e.clientX + 'px';
+    p.style.top = e.clientY + 'px';
+    p.style.fontSize = (12 + Math.random()*16) + 'px';
+    document.body.appendChild(p);
+    p.animate([
+      {transform:'translate(-50%,-50%) scale(1)', opacity:.9},
+      {transform:`translate(${(Math.random()*46-23)}px, ${(-34 - Math.random()*46)}px) scale(.55) rotate(${Math.random()*50-25}deg)`, opacity:0}
+    ], {duration:700 + Math.random()*450, easing:'ease-out'}).onfinish = ()=>p.remove();
+  });
+
+  // ---------- intro: runaway heart -> reveal site ----------
+  const intro = document.getElementById('intro');
+  const heartBtn = document.getElementById('heartBtn');
+  const introVideo = document.getElementById('introVideo');
+  const introQuestion = document.getElementById('introQuestion');
+  const introHint = document.getElementById('introHint');
+
+  let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+  window.addEventListener('mousemove', (e)=>{ mouseX = e.clientX; mouseY = e.clientY; });
+
+  function centerHeart(){
+    heartBtn.style.left = (window.innerWidth/2) + 'px';
+    heartBtn.style.top = (window.innerHeight/2) + 'px';
+  }
+  centerHeart();
+
+  function moveHeartAway(){
+    const pad = 70;
+    const maxX = window.innerWidth - pad;
+    const maxY = window.innerHeight - pad;
+    let x = pad, y = pad, tries = 0;
+    do {
+      x = pad + Math.random()*(maxX - pad);
+      y = pad + Math.random()*(maxY - pad);
+      tries++;
+    } while(tries < 30 && Math.hypot(x - mouseX, y - mouseY) < 240);
+    heartBtn.style.left = x + 'px';
+    heartBtn.style.top = y + 'px';
+  }
+
+  const questions = ["а ты точно меня любишь?", "сильно сильно?", "честно?"];
+  let heartClicks = 0;
+  heartBtn.addEventListener('click', ()=>{
+    heartClicks++;
+    if(heartClicks <= 10){
+      introQuestion.textContent = questions[(heartClicks - 1) % questions.length];
+      introQuestion.classList.add('show');
+      introHint.textContent = 'попробуй поймать 😜';
+      moveHeartAway();
+      return;
+    }
+    // 11-й клик — открываем открытку
+    heartBtn.classList.add('burst');
+    const r = heartBtn.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const emojis = ["❤️","💗","💖","💕","🌸","💘","🩷"];
+    for(let i=0;i<44;i++){
+      const p = document.createElement('span');
+      p.className = 'burst-p';
+      p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.fontSize = (16 + Math.random()*32) + 'px';
+      document.body.appendChild(p);
+      const angle = Math.random()*Math.PI*2;
+      const dist = 160 + Math.random()*420;
+      const dx = Math.cos(angle)*dist, dy = Math.sin(angle)*dist;
+      p.animate([
+        {transform:'translate(-50%,-50%) scale(1)', opacity:1},
+        {transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.4)`, opacity:0}
+      ], {duration:700 + Math.random()*500, easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = ()=>p.remove();
+    }
+    setTimeout(()=>{
+      intro.classList.add('hide');
+      if(introVideo){ introVideo.pause(); }
+      tryPlay();
+    }, 420);
+  });
+
+  // ---------- countdown timer to the next meeting ----------
+  const tDays = document.getElementById('tDays');
+  const tHours = document.getElementById('tHours');
+  const tMins = document.getElementById('tMins');
+  const tSecs = document.getElementById('tSecs');
+  const tDaysLab = document.getElementById('tDaysLab');
+  const tHoursLab = document.getElementById('tHoursLab');
+  const tMinsLab = document.getElementById('tMinsLab');
+  const tSecsLab = document.getElementById('tSecsLab');
+  function plural(n, forms){
+    const n10 = n % 10, n100 = n % 100;
+    if(n10 === 1 && n100 !== 11) return forms[0];
+    if(n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+    return forms[2];
+  }
+  function meetingTarget(){
+    const now = new Date();
+    // 24 декабря в 8:42
+    const t = new Date(now.getFullYear(), 11, 24, 8, 42, 0);
+    if(t <= now) t.setFullYear(now.getFullYear() + 1);
+    return t;
+  }
+  function tick(){
+    let diff = meetingTarget() - new Date();
+    if(diff < 0) diff = 0;
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor(diff/3600000) % 24;
+    const m = Math.floor(diff/60000) % 60;
+    const s = Math.floor(diff/1000) % 60;
+    tDays.textContent = d;
+    tHours.textContent = h;
+    tMins.textContent = m;
+    tSecs.textContent = s;
+    tDaysLab.textContent = plural(d, ['день','дня','дней']);
+    tHoursLab.textContent = plural(h, ['час','часа','часов']);
+    tMinsLab.textContent = plural(m, ['минута','минуты','минут']);
+    tSecsLab.textContent = plural(s, ['секунда','секунды','секунд']);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---------- password gate ----------
+  const SITE_PASSWORD = "27.04.2024"; // ← пароль для входа
+  const gate = document.getElementById('gate');
+  const gateInput = document.getElementById('gateInput');
+  const gateBtn = document.getElementById('gateBtn');
+  const gateError = document.getElementById('gateError');
+  function unlock(){
+    if(gateInput.value.trim() === SITE_PASSWORD){
+      gate.classList.add('hide');
+      gateInput.value = '';
+      if(introVideo){ introVideo.play().catch(()=>{}); }
+      tryPlay();
+    } else {
+      gateError.textContent = 'неверный пароль 💔 попробуй ещё';
+      gateInput.value = '';
+      gateInput.focus();
+    }
+  }
+  gateBtn.addEventListener('click', unlock);
+  gateInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') unlock(); });
+</script>
+</body>
+</html>
